@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="groupBtn">
+        <button type="button" data-filter="*">Tat ca</button>
+        <button type="button" data-filter=".ao">Ao</button>
+        <button type="button" data-filter=".quan">Quan</button>
+        <button type="button" data-filter=".non">Non</button>
+    </div>
+
+    <div class="sanPham">
+        <p class="ao">Ao dai</p>
+        <p class="ao">Ao gio</p>
+        <p class="quan">Quan dai</p>
+        <p class="quan">Quan jean</p>
+        <p class="quan">Quan bo </p>
+        <p class="ao">Ao bong</p>
+        <p class="ao">Ao hoa</p>
+        <p class="non">Non bao hiem</p>
+        <p class="quan">Quan dui</p>
+        <p class="non">Non rong vanh</p>
+        <p class="non">Non la</p>
+        <p class="non">Non luoi trai</p>
+    </div>
+
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.js"></script>
+    <script>
+        const groupBtn = document.querySelector('.groupBtn');
+        const sanPhams = document.querySelector('.sanPham');
+        const isotope = new Isotope(sanPhams, {
+            // options
+        });
+        // them event click vao cho cac button thuoc class 'groupBtn'
+        groupBtn.addEventListener('click', function (event) {
+            if (event.target.tagName === 'BUTTON') {
+                const filterValue = event.target.getAttribute('data-filter');
+                // isotope.arrange({ filter: filterValue });
+                filterItems(filterValue);
+            }
+        });
+
+        // tao ham filter san pham
+        function filterItems(filterValue) {
+            const items = Array.from(sanPhams.children);
+
+            for (let i = 0; i < items.length; i++) {
+                if (filterValue === '*' || items[i].classList.contains(filterValue)) {
+                    items[i].style.display = 'block';
+                } else {
+                    items[i].style.display = 'none';
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

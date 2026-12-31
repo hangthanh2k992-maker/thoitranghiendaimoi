@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="groupBtn">
+        <button type="button" data-filter='*'>Tat ca</button>
+        <button type="button" data-filter='ao'>ao</button>
+        <button type="button" data-filter='quan'>quan</button>
+        <button type="button" data-filter='non'>non</button>
+    </div>
+    <div id="myDIV">
+        <p class="ao">ao dai</p>
+        <p class="ao">ao gio</p>
+        <p class="ao">ao bong</p>
+        <p class="ao">ao hoa</p>
+
+        <p class="quan">quan dai</p>
+        <p class="quan">quan jean</p>
+        <p class="quan">quan bo</p>
+        <p class="quan">quan dui</p>
+
+        <p class="non">non rong vanh</p>
+        <p class="non">non bao hiem</p>
+        <p class="non">non la</p>
+        <p class="non">non luoi trai</p>
+    </div>
+    <script>
+        const groupBtn = document.querySelector('.groupBtn');
+        const sanphamm = document.querySelector('.sanpham');
+
+        // them event click vao cho cac button thuoc class  'groupBtn'
+        groupBtn.addEventListener('click', function (event) {
+            if (event.target.tagName === 'BUTTON') {
+                const filterValue = event.target.getAttribute('data-filter');
+                console.log(filterValue);
+            }
+        });
+
+        // tao ham filter san pham
+        function filterItems(filterValue) {
+            const items = Array.from(sanphamm.children);
+
+            for (let i = 0; i < items.length; i++) {
+                if (filterValue === '*' || items[i].classList.contains(filterValue)) {
+                    items[i].style.display = 'block';
+                } else {
+                    items[i].style.display = 'none';
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>
